@@ -104,11 +104,13 @@ src/
 │   └── useCarbonCalculator.js  # Convenience hook with typed action creators
 ├── utils/
 │   └── calculations.js     # Pure CO₂ math functions
-└── __tests__/
-    ├── setup.js                      # Vitest setup + localStorage mock
-    ├── calculations.test.js          # 40+ unit tests for math functions
-    ├── CarbonContext.test.jsx         # Integration tests for state management
-    └── components/pages.test.jsx     # Component render tests
+├── __tests__/
+│   ├── setup.js                          # Vitest setup + localStorage mock
+│   ├── calculations.test.js              # 42 unit tests for math functions
+│   ├── CarbonContext.test.jsx            # Integration tests for state management
+│   ├── tips.test.js                      # 27 tests for tips engine & conditions
+│   ├── useCarbonCalculator.test.jsx      # 14 tests for the calculator hook
+│   └── components/pages.test.jsx         # 35 component render + accessibility tests
 ```
 
 ---
@@ -162,28 +164,44 @@ npm run build
 
 ## 🧪 Testing
 
-The test suite covers three layers:
+The test suite covers **128 tests across 5 test files**:
 
-### 1. Unit Tests (`calculations.test.js`)
-Pure function tests with 40+ cases:
+### 1. Unit Tests (`calculations.test.js`) — 42 tests
+Pure function tests:
 - Correct CO₂ values for all transport modes
 - Diet hierarchy correctness (vegan < vegetarian < ... < high_meat)
 - Zero-emission edge cases (walking, bicycle, no spending)
 - Divide-by-zero safety in `calcReduction`
 - Footprint level classification thresholds
 
-### 2. Integration Tests (`CarbonContext.test.jsx`)
+### 2. Integration Tests (`CarbonContext.test.jsx`) — 10 tests
 State management tests:
 - Initial state is correct
 - All reducer actions (SET_NAME, UPDATE_TRANSPORT, LOG_ACTIVITY, APPLY_TIP, etc.)
 - Tip deduplication
 - Activity deletion
 
-### 3. Component Tests (`components/pages.test.jsx`)
-Render and accessibility tests for all 4 pages:
+### 3. Tips Engine Tests (`tips.test.js`) — 27 tests
+Tips data and rule engine validation:
+- Data integrity: all required fields, unique IDs, valid enumerations
+- Condition correctness for all 20 tips
+- Flight tips regression (bug fix: conditions now use correct profile keys)
+- Robustness on empty/partial profiles
+- Achievement data integrity
+
+### 4. Hook Tests (`useCarbonCalculator.test.jsx`) — 14 tests
+Derived values and action integration:
+- Returns all expected properties
+- Tips sorted by saving_kg descending
+- Action creators dispatch correct actions
+- Goal setter works correctly
+
+### 5. Component Tests (`components/pages.test.jsx`) — 35 tests
+Render and accessibility tests for all 5 pages (Dashboard, Calculator, Tracker, Tips, Insights):
 - Key elements are present
-- Accessible labels are correct
+- ARIA roles, `aria-pressed`, `aria-valuemin/max`, progressbar roles
 - Empty states are shown appropriately
+- Keyboard accessibility (tabindex, form submission)
 
 ---
 
@@ -191,11 +209,11 @@ Render and accessibility tests for all 4 pages:
 
 | Criterion | Implementation |
 |---|---|
-| **Code Quality** | Modular architecture, clear separation of concerns (data / utils / hooks / components / context), JSDoc comments |
+| **Code Quality** | Modular architecture, clear separation of concerns (data / utils / hooks / components / context), JSDoc `@returns` types, named constants for magic numbers (KG_PER_TREE_PER_YEAR etc.), defensive error handling |
 | **Security** | No network requests, no `eval`, no `innerHTML`, all user input sanitised (type coercion + maxLength), CSP-friendly |
 | **Efficiency** | Pure functions, `useMemo` for derived chart data, `useReducer` avoids re-renders, localStorage writes debounced by React's commit phase |
-| **Testing** | 3-layer test pyramid: unit, integration, component; ~60 test assertions; localStorage mocked |
-| **Accessibility** | ARIA roles, labels, `aria-pressed`, `role="radiogroup"`, semantic HTML (`nav`, `main`, `aside`, `article`), keyboard-navigable, responsive layout |
+| **Testing** | 5-layer test pyramid: unit, integration, context, hook, component; 128 test assertions; localStorage mocked; regression tests for flight tips bug |
+| **Accessibility** | Skip-to-main link, ARIA roles, `aria-pressed`, `aria-valuemin/max`, `aria-label` on progressbar, `role="radiogroup"`, semantic HTML (`nav`, `main`, `aside`, `article`), keyboard-navigable, focus-visible improvements, responsive layout |
 
 ---
 

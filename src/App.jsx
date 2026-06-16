@@ -75,6 +75,9 @@ function AppLayout() {
 
   return (
     <div className="app-shell">
+      <a href="#main-content" className="skip-to-main">
+        Skip to main content
+      </a>
       <button
         className="mobile-menu-btn"
         onClick={() => setSidebarOpen((o) => !o)}
@@ -85,7 +88,7 @@ function AppLayout() {
       </button>
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-      <main className="main-content" role="main">
+      <main className="main-content" id="main-content" role="main">
         <Routes>
           <Route path="/"           element={<Dashboard />}     />
           <Route path="/calculator" element={<CalculatorPage />} />

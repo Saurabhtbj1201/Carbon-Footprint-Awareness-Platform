@@ -97,23 +97,35 @@ export function getFootprintLevel(totalKg) {
 
 /**
  * Convert kg CO₂ to equivalent real-world comparisons.
- * @param {number} kg
+ * @param {number} kg - total kg CO₂e to convert
+ * @returns {{ treesNeeded: number, carKm: number, flightHours: number, smartphones: number }}
  */
 export function getEquivalents(kg) {
+  /** Average CO₂ absorbed by a mature tree per year (kg). Source: US Forest Service. */
+  const KG_PER_TREE_PER_YEAR = 21;
+  /** Average CO₂ emitted per km by a petrol car (kg/km). Matches EMISSION_FACTORS.transport.car_petrol. */
+  const KG_PER_PETROL_CAR_KM = 0.192;
+  /** Average CO₂ emitted per flight hour (economy class, kg). Source: ICAO carbon calculator. */
+  const KG_PER_FLIGHT_HOUR = 255;
+  /** Average CO₂ to manufacture one smartphone (kg). Source: Apple Environmental Reports. */
+  const KG_PER_SMARTPHONE = 70;
+
   return {
-    treesNeeded: Math.ceil(kg / 21),           // avg tree absorbs 21 kg CO₂/year
-    carKm: Math.round(kg / 0.192),              // petrol car km
-    flightHours: parseFloat((kg / 255).toFixed(1)), // economy flight hours
-    smartphones: Math.round(kg / 70),           // smartphone manufacturing
+    treesNeeded: Math.ceil(kg / KG_PER_TREE_PER_YEAR),
+    carKm: Math.round(kg / KG_PER_PETROL_CAR_KM),
+    flightHours: parseFloat((kg / KG_PER_FLIGHT_HOUR).toFixed(1)),
+    smartphones: Math.round(kg / KG_PER_SMARTPHONE),
   };
 }
 
 /**
  * Calculate percentage reduction from a baseline.
- * @param {number} current
- * @param {number} baseline
+ * @param {number} current - current value
+ * @param {number} baseline - baseline to compare against
+ * @returns {number} percentage reduction (positive = improvement, negative = regression)
  */
 export function calcReduction(current, baseline) {
   if (baseline === 0) return 0;
   return parseFloat(((1 - current / baseline) * 100).toFixed(1));
 }
+

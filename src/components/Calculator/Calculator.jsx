@@ -322,7 +322,7 @@ export default function Calculator() {
       </div>
 
       {/* Step indicator */}
-      <div className="step-indicator" role="progressbar" aria-valuenow={currentStep + 1} aria-valuemax={STEPS.length}>
+      <div className="step-indicator" role="progressbar" aria-valuenow={currentStep + 1} aria-valuemin={1} aria-valuemax={STEPS.length} aria-label={`Step ${currentStep + 1} of ${STEPS.length}: ${STEPS[currentStep].label}`}>
         {STEPS.map((step, i) => {
           const StepIcon = step.Icon;
           return (

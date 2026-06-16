@@ -966,3 +966,40 @@ body {
   max-width: 300px;
   margin: 0 auto 1.25rem;
 }
+
+/* ── Skip to main content (accessibility) ───────────────────────── */
+.skip-to-main {
+  position: absolute;
+  top: -999px;
+  left: 0;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-primary);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: var(--radius-sm);
+  z-index: 9999;
+  text-decoration: none;
+  transition: top 0s;
+}
+
+.skip-to-main:focus {
+  top: 1rem;
+  left: 1rem;
+  outline: 3px solid var(--color-primary-light);
+  outline-offset: 2px;
+}
+
+/* ── Focus visible improvements ──────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Suppress focus ring for mouse users on buttons/links */
+.btn:focus:not(:focus-visible),
+.nav-item:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+

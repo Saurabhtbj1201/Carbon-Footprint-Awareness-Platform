@@ -218,7 +218,9 @@ export const TIPS_DATABASE = [
     saving_kg: 800,
     difficulty: 'medium',
     impact: 'high',
-    condition: (profile) => (profile.flights?.annualFlightKm || 0) > 0,
+    condition: (profile) =>
+      (profile.flights?.shortHaulFlights || 0) > 0 ||
+      (profile.flights?.longHaulFlights || 0) > 0,
   },
   {
     id: 'tip_019',
@@ -229,7 +231,7 @@ export const TIPS_DATABASE = [
     saving_kg: 107,
     difficulty: 'medium',
     impact: 'high',
-    condition: (profile) => (profile.flights?.annualFlightKm || 0) > 0,
+    condition: (profile) => (profile.flights?.shortHaulFlights || 0) > 0,
   },
   {
     id: 'tip_020',
@@ -240,7 +242,9 @@ export const TIPS_DATABASE = [
     saving_kg: 300,
     difficulty: 'easy',
     impact: 'medium',
-    condition: (profile) => (profile.flights?.annualFlightKm || 0) > 0,
+    condition: (profile) =>
+      (profile.flights?.shortHaulFlights || 0) > 0 ||
+      (profile.flights?.longHaulFlights || 0) > 0,
   },
 ];
 
